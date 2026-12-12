@@ -1,62 +1,44 @@
-"""
-BOB Brain Module
-Version 0.1
-
-This is a rule-based starter brain. It does not call an online AI model
-or send user data anywhere. Future AI providers can be connected here.
-"""
-
+"""BOB's offline starter brain. No network calls or data uploads."""
 from datetime import datetime
 
 
 def understand(message: str) -> dict:
-    """Convert a user message into a simple intent."""
-    text = message.strip().lower()
-
+    text = message.strip().casefold()
     if not text:
         return {"intent": "empty", "text": text}
 
-    if any(word in text for word in ("hello", "hi", "வணக்கம்", "vanakkam")):
-        return {"intent": "greeting", "text": text}
+    groups = {
+        "greeting": ("hello", "hi", "hey", "vanakkam", "வணக்கம்", "ஹாய்"),
+        "time": ("time", "neram", "மணி", "நேரம்"),
+        "date": ("date", "today", "indru", "தேதி", "இன்று"),
+        "name": ("your name", "un peru", "who are you", "உன் பெயர்", "யார் நீ"),
+        "help": ("help", "commands", "enna pannuva", "உதவி"),
+        "thanks": ("thanks", "thank you", "nandri", "நன்றி"),
+    }
+    for intent, words in groups.items():
+        if any(word in text for word in words):
+            return {"intent": intent, "text": text}
 
-    if any(word in text for word in ("time", "neram", "மணி")):
-        return {"intent": "time", "text": text}
-
-    if any(word in text for word in ("your name", "un peru", "உன் பெயர்")):
-        return {"intent": "name", "text": text}
-
-    if text in {"exit", "quit", "bye", "stop"}:
+    if text in {"exit", "quit", "bye", "close", "stop"}:
         return {"intent": "exit", "text": text}
-
-    if "call " in text or text.startswith("call"):
-        return {"intent": "call_request", "text": text}
-
+    if text.startswith(("call ", "dial ", "phone ")):
+        return {"intent": "external_action", "text": text}
     return {"intent": "unknown", "text": text}
 
 
 def reply(message: str) -> str:
-    """Generate a safe response for the recognized intent."""
-    result = understand(message)
-    intent = result["intent"]
-
-    if intent == "empty":
-        return "Sollunga, naan kekkuren."
-    if intent == "greeting":
-        return "Vanakkam! BOB ready. Enna help venum?"
-    if intent == "time":
-        return f"Ippo time: {datetime.now().strftime('%I:%M %p')}"
-    if intent == "name":
-        return "En peru BOB. Operation BOB-ku welcome!"
-    if intent == "call_request":
-        return (
-            "Calling feature innum connect pannala. "
-            "Phone permission and contact integration set up pannina piragu "
-            "confirmation vaangi call initiate pannalaam."
-        )
-    if intent == "exit":
-        return "__EXIT__"
-
-    return (
-        "Indha request-ai innum purinjukka train pannala. "
-        "Konjam vera maari sollunga."
-    )
+    intent = understand(message)["intent"]
+    now = datetime.now()
+    responses = {
+        "empty": "Sollunga, naan kekkuren.",
+        "greeting": "Vanakkam! BOB ready. Enna help venum?",
+        "time": f"Ippo time: {now.strftime('%I:%M %p')}",
+        "date": f"Innaiku date: {now.strftime('%d-%m-%Y')}",
+        "name": "En peru BOB. Operation BOB-ku welcome!",
+        "help": "Ippo text chat, time, date, basic commands support pannuren. Voice, AI model, calling, smart-home integrations innum connect aagala.",
+        "thanks": "You're welcome! Vera enna help venum?",
+        "external_action": "Calling integration innum connect aagala. Contact match + user confirmation illama call panna koodadhu.",
+        "exit": "__EXIT__",
+        "unknown": "Indha request-ai basic brain innum purinjukkala. Konjam simple-ah sollunga.",
+    }
+    return responses[intent]
