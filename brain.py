@@ -1,4 +1,4 @@
-"""BOB's offline starter brain. No network calls or data uploads."""
+"""BOB's offline fallback brain. No network calls or data uploads."""
 from datetime import datetime
 
 
@@ -35,10 +35,10 @@ def reply(message: str) -> str:
         "time": f"Ippo time: {now.strftime('%I:%M %p')}",
         "date": f"Innaiku date: {now.strftime('%d-%m-%Y')}",
         "name": "En peru BOB. Operation BOB-ku welcome!",
-        "help": "Ippo text chat, time, date, basic commands support pannuren. Voice, AI model, calling, smart-home integrations innum connect aagala.",
+        "help": "Ippo basic text commands support pannuren. AI brain optional-ah connect pannalaam. Voice, calling, smart-home integrations innum setup aagala.",
         "thanks": "You're welcome! Vera enna help venum?",
         "external_action": "Calling integration innum connect aagala. Contact match + user confirmation illama call panna koodadhu.",
         "exit": "__EXIT__",
-        "unknown": "Indha request-ai basic brain innum purinjukkala. Konjam simple-ah sollunga.",
+        "unknown": "Online AI key configure pannina open-ended questions-kum reply panna mudiyum. Ippo naan basic offline mode-la irukken.",
     }
     return responses[intent]
