@@ -1,5 +1,6 @@
 """OPERATION BOB - safe Python assistant entry point."""
-from brain import reply
+from ai_client import ask_ai
+from brain import reply as offline_reply
 from security import requires_confirmation
 
 
@@ -25,10 +26,16 @@ def main() -> None:
             print("     connected device/contact integration + explicit confirmation thevai.\n")
             continue
 
-        answer = reply(message)
-        if answer == "__EXIT__":
+        if message.casefold() in {"exit", "quit", "bye", "close", "stop"}:
             print("BOB: Seri, appuram pesalaam!")
             break
+
+        answer = ask_ai(message)
+        if answer is None:
+            answer = offline_reply(message)
+            if answer == "__EXIT__":
+                print("BOB: Seri, appuram pesalaam!")
+                break
         print(f"BOB: {answer}\n")
 
 
