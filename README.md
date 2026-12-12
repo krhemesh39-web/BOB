@@ -3,41 +3,45 @@
 **BOB — Personal AI Assistant**  
 *One Voice. One Assistant. Total Control.*
 
-BOB is a Python-first personal assistant project. This repository currently contains an **offline starter prototype**, not a finished always-on assistant.
+A Python-first personal assistant. The repository is currently a prototype foundation, not a finished always-on desktop assistant.
 
-## Current features
-- Tamil/Tanglish/English starter text commands
-- Local date and time responses
-- Basic command routing
-- Safety flag for requests that could call people, send messages, or control devices
-- WAV metadata inspection helper (standard library only)
+## Current project features
+- Tamil/Tanglish/English starter commands
+- Offline date, time, greeting, and help responses
+- Optional OpenAI-compatible chat API adapter
+- Automatic offline fallback when no API key is configured or the request fails
+- Safety guard for external actions such as calling, messaging, and device control
+- WAV metadata inspection helper
+- Automated unit tests through GitHub Actions
 
-## Not connected yet
-- Online AI model / API key
-- Microphone speech recognition or spoken replies
-- Voice training or voice cloning
-- Phone contacts and calling
-- Smart-home devices
-- Background/always-on desktop runtime
+## Optional AI configuration
+The AI adapter expects environment variables:
+- BOB_API_KEY — secret API key from your chosen compatible provider
+- BOB_API_BASE_URL — API base URL (defaults to OpenAI's v1 endpoint)
+- BOB_MODEL — model name supported by that provider
 
-These features need a suitable runtime, permissions, and (where relevant) compatible services/devices. GitHub stores the source code; it does not by itself run a desktop assistant or access your microphone, contacts, or home devices.
+Do not paste API keys into source files, commits, screenshots, or public issues. API usage may cost money depending on the provider. Without these variables, BOB remains in offline mode.
 
-## Run locally (when Python is available)
-Requires Python 3.10 or newer. No third-party packages are needed for the current prototype.
+## Run (requires Python 3.10+)
+No third-party Python packages are required for the current code.
 
-```bash
-python main.py
-```
+    python main.py
 
-## Project files
-- `main.py` — command-line entry point
-- `brain.py` — offline intent handling and replies
-- `security.py` — external-action safety flag
-- `voice.py` — voice integration placeholder
-- `audio_tools.py` — WAV metadata helper
+Run tests:
+
+    python -m unittest discover -s tests -v
+
+## Files
+- main.py — application entry point
+- brain.py — offline intent handling
+- ai_client.py — optional chat-completions API adapter
+- security.py — external-action safety guard
+- voice.py — voice integration placeholder
+- audio_tools.py — WAV metadata helper
+- tests/ — automated tests
+
+## Not implemented yet
+Microphone capture, speech recognition, text-to-speech, voice adaptation, phone calling, contacts, smart-home control, a graphical dashboard, and an always-on runtime are not connected. GitHub stores code and runs repository checks; it does not grant access to a laptop microphone, phone contacts, or home devices.
 
 ## Safety
-BOB must never place a call, send a message, unlock something, or operate a device without showing the intended action and receiving explicit user confirmation. Do not store API keys or private audio in public source files. Use voice recordings only with the speaker's permission.
-
-## Status
-Prototype foundation — version 0.2.
+BOB must not place calls, send messages, unlock anything, or operate devices without showing the exact intended action and receiving explicit user confirmation. Any future device wiring must use compatible hardware and adult supervision. Use voice recordings only with the speaker's permission.
